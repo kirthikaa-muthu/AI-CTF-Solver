@@ -16,10 +16,12 @@ def test_api_provider_initialization():
     assert provider.api_key == "test-key"
     assert provider.model_name == "test-model"
 
+def test_api_provider_rejects_empty_api_key():
+    with pytest.raises(ValueError):
+        APIProvider("", "test-model")
 
-def test_api_provider_not_implemented():
-    provider = APIProvider("test-key", "test-model")
 
-    with pytest.raises(NotImplementedError):
-        provider.generate_response("Test CTF challenge")
+def test_api_provider_rejects_empty_model():
+    with pytest.raises(ValueError):
+        APIProvider("test-key", "")
 
